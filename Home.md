@@ -1,10 +1,10 @@
 # yii-rbac-module
 This repository is based on the yii extension [[Yii 1.1: srbac|http://www.yiiframework.com/extension/srbac]].
-Thanks to the efforts of the author.
+Thanks to the effort of the author.
 
 ## Features
  * Auto scanning and building of auth items, based on controller/action structure. (by the original extension)
- * Using bootstrap v3 in layout, much better looking.
+ * Using bootstrap v3 theme. Looking good.
  * Auto creation of user table and superadmin on first visit.
  * Easier to setup.
 
