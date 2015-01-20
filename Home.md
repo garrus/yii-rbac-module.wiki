@@ -77,5 +77,5 @@ Thanks to the efforts of the author.
             ]
         ],
 
-## Note
+## Notes
  * on unauthorized (TBD)
