@@ -57,16 +57,15 @@ This module requires PHP >= 5.4 and Yii >= 1.14.
             public function actionContact(){ ... }
             public function actionAbout(){ ... }
         }
- 7. Every successful access is logged under category srbac.access.*, where * is the request method (e.g. get, post). By setting up a log route with [[CLogFilter|http://www.yiiframework.com/doc/api/1.1/CLogFilter]], you can log every user activities with enough details:
+ 7. Every successful access is logged under category srbac.access.*, where * is the request method (e.g. get, post). By setting up a log route (e.g. [[CDbLogRoute|http://www.yiiframework.com/doc/api/1.1/CDbLogRoute]]) with [[CLogFilter|http://www.yiiframework.com/doc/api/1.1/CLogFilter]], you can log every user activities with enough details:
 
         'components' => [
             'class' => 'CLogRouter',
             'routes' => [
                 [
-                    'class' => 'CFileLogRoute',
+                    'class' => 'CDbLogRoute',
                     'categories' => 'srbac.access.*',
-                    'logFile' => 'srbac_access.log',
-                    'maxLogFiles' => 20,
+                    'connectionID' => 'db', // if omitted, a SQLite database will be auto created and used
                     'filter' => [
                         'class' => 'CLogFilter',
                         'prefixSession' => true,
