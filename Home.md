@@ -6,19 +6,49 @@ Thanks to the effort of the author.
  * Auto scanning and building of auth items, based on controller/action structure. (by the original extension)
  * Using bootstrap v3 theme. Looking good.
  * Auto creation of user table and superadmin on first visit.
- * Easier to setup.
+ * Dynamic password validation on log in.
 
 ## Requirements
-This module requires PHP >= 5.4 and Yii >= 1.14.
+This module requires PHP >= 5.4 and Yii >= 1.13.
 
 ## Setup
  1. Create a folder named "srbac" under the module folders of your project (e.g. protected/modules/srbac). Release all the files of this repository under it. (Of course you can do it another way by setting a sub module in your CSV if you are also using git like us, and would like to keep up with any future updates.)
- 2. Add "srbac" under "modules" in your config/main.php to let Yii know this module.
- 3. Modify the "loginUrl" of the component "user" to be "srbac/user/login". (yes, still in config/main.php).
- 4. Setup the component "authManager" to use "application.modules.srbac.components.SDbAuthManager":
+ 2. Config `Yii::app()->user->loginUrl` to be `srbac/user/login`.
+ 3. Config `Yii::app()->authManager` to use class `application.modules.srbac.components.SDbAuthManager`.
+ 4. Add "srbac" under "modules" in your config/main.php, and here are the options of the module:
+    * **adminEmail** _required_. The email address of admin.
+    * **mailer** _required_. We are using a component [[Yii-MultiMailer|https://github.com/bizley-code/Yii-MultiMailer]] to do mail sending, so you need to configure it accordingly. If you are also using it in your project, you can simply specify the component id here. 
+    * **backendHomeUrl** _required_. The home page url of your project's back-end, where a user will be redirected to after login. However, admin user will always be redirected to user list.
+    * **notAuthorizedView** _optional_. The view to be rendered when an access attempt is denied on auth check. Defaults to `srbac.views.authitem.unauthorized`.
+    * **allowRegister** _optional_. Whether user self-registration is allowed. Defaults to false.
 
+    Now the config file looks like this:
+        
         'modules' => [
-            'srbac',
+            'srbac' => [
+                'adminEmail' => '', // MUST
+                'mailer' => [
+                    // if you'd like to use your own version of MultiMailer, override the "class" attribute
+                    // 'class' => 'path.to.your.own.MultiMailer',
+                    'setFromAddress' => 'info@website.com',
+                    'setFromName' => 'My Application',
+                    'setMethod' => 'SMTP',
+                    'setOptions' => [
+                        'Host' => '', // the host address of SMTP service
+                        'Port' => 9898, // port
+                        'SMTPAuth' => true,
+                        'Username' => 'username',
+                        'Password' => 'password',
+                    ],
+                ]
+                /* Or if you are also using the Yii-MultiMailer component, an component id is all that needed: */
+                // 'mailer' => 'myMailer',
+
+                'backendHomeUrl' => '/admin/home',
+
+                // 'notAuthorizedView' => 'srbac.views.authitem.unauthorized',
+                // 'allowRegister' => true, // defaults to false
+            ],
         ],
 
         'components' => [
@@ -38,7 +68,7 @@ This module requires PHP >= 5.4 and Yii >= 1.14.
                 'assignmentTable' => assignment_table_name,
             ],
         ],
- 5. For each of the controllers that you want to be managed by RBAC, it should extend _SBaseController_. You can import it on the top of your controller class like this:
+ 5. For each of the controllers that you want to be managed by RBAC, it should extend `application.modules.srbac.controller.SBaseController`. You can import it on the top of your controller class like this:
 
         <?php 
         Yii::import('application.modules.srbac.controller.SBaseController', true);
@@ -47,8 +77,8 @@ This module requires PHP >= 5.4 and Yii >= 1.14.
         }
   Actually you may not have to modify every controller files. Instead, you only need to modify your original base controller. But if you only want some of your controllers to be protected by RBAC, normally you have two ways to do that: 
     1. modify those controllers one by one.
-    2. create another base controller (that extends _SBaseController_) as those controllers' parent class.
- 6. By default, all actions requires a login user to visit. In case you want some actions to be accessible to guest users, write the action id in the property _$guestAvailable_ of your controller:
+    2. create another base controller (that extends `SBaseController`) as those controllers' parent class.
+ 6. By default, all actions requires a login user to visit. In case you want some actions to be accessible to guest users, write the action id in the property `$guestAccessible` of your controller:
 
         class MyBizController extends SBaseController {
             public $guestAccessible = ['contact', 'about'];
@@ -57,7 +87,7 @@ This module requires PHP >= 5.4 and Yii >= 1.14.
             public function actionContact(){ ... }
             public function actionAbout(){ ... }
         }
- 7. Every successful access is logged under category srbac.access.*, where * is the request method (e.g. get, post). By setting up a log route (e.g. [[CDbLogRoute|http://www.yiiframework.com/doc/api/1.1/CDbLogRoute]]) with [[CLogFilter|http://www.yiiframework.com/doc/api/1.1/CLogFilter]], you can log every user activities with enough details:
+ 7. Every successful access is logged under category `srbac.access.*`, where * is the request method (e.g. get, post). By setting up a log route (e.g. [[CDbLogRoute|http://www.yiiframework.com/doc/api/1.1/CDbLogRoute]]) with [[CLogFilter|http://www.yiiframework.com/doc/api/1.1/CLogFilter]], you can log every user activities with enough details:
 
         'components' => [
             'class' => 'CLogRouter',
@@ -77,8 +107,8 @@ This module requires PHP >= 5.4 and Yii >= 1.14.
         ],
 
 ## Usage
- * To begin, point your browser to /srbac/user/login. You'll see the super admin account is created automatically.
- * (TBD)
+ * To begin, point your browser to /srbac/user/login, and the admin account is created automatically. The login name, email address and randomly generated password will be displayed for your information (only once!). You are strongly suggested to changed the password immediately.
+ * 
 
 ## Notes
  * on unauthorized (TBD)
