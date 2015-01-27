@@ -19,6 +19,7 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
     * **adminEmail** _required_. The email address of admin.
     * **mailer** _required_. We are using a component [[Yii-MultiMailer|https://github.com/bizley-code/Yii-MultiMailer]] to do mail sending, so you need to configure it accordingly. If you are also using it in your project, you can simply specify the component id here. 
     * **backendHomeUrl** _required_. The home page url of your project's back-end, where a user will be redirected to after login. However, admin user will always be redirected to user list.
+    * **userIdentityClass** _optional_. You can specify the class of UserIdentity when used on login. Make sure that it extends `application.modules.srbac.components.SrbacUserIdentity`. (Normally you can override method `getPersistedStates()` to export anything into session on your need. The user object is available by method `getUser()`)
     * **notAuthorizedView** _optional_. The view to be rendered when an access attempt is denied on auth check. Defaults to `srbac.views.authitem.unauthorized`.
     * **allowRegister** _optional_. Whether user self-registration is allowed. Defaults to false.
 
