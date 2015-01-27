@@ -46,6 +46,7 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
 
                 'backendHomeUrl' => '/admin/home',
 
+                // 'userIdentityClass' => '', // defaults to SrbacUserIdentity
                 // 'notAuthorizedView' => 'srbac.views.authitem.unauthorized',
                 // 'allowRegister' => true, // defaults to false
             ],
@@ -57,7 +58,7 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
             ],
             'authManager' => [
                 'class' => 'application.modules.srbac.components.SDbAuthManager',
-                'db' => 'db', // the id of a db connection
+                'connectionID' => 'db', // the id of a db connection
 
                 // These three table should already exists, and the schemas should follow these *.sql under
                 // yii-framework/web/auth/*.sql. 
@@ -68,10 +69,10 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
                 'assignmentTable' => assignment_table_name,
             ],
         ],
- 5. For each of the controllers that you want to be managed by RBAC, it should extend `application.modules.srbac.controller.SBaseController`. You can import it on the top of your controller class like this:
+ 5. For each of the controllers that you want to be managed by RBAC, it should extend `application.modules.srbac.controllers.SBaseController`. You can import it on the top of your controller class like this:
 
         <?php 
-        Yii::import('application.modules.srbac.controller.SBaseController', true);
+        Yii::import('application.modules.srbac.controllers.SBaseController', true);
         class MyBizController extends SBaseController {
              ...
         }
@@ -90,24 +91,26 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
  7. Every successful access is logged under category `srbac.access.*`, where * is the request method (e.g. get, post). By setting up a log route (e.g. [[CDbLogRoute|http://www.yiiframework.com/doc/api/1.1/CDbLogRoute]]) with [[CLogFilter|http://www.yiiframework.com/doc/api/1.1/CLogFilter]], you can log every user activities with enough details:
 
         'components' => [
-            'class' => 'CLogRouter',
-            'routes' => [
-                [
-                    'class' => 'CDbLogRoute',
-                    'categories' => 'srbac.access.*',
-                    'connectionID' => 'db', // if omitted, a SQLite database will be auto created and used
-                    'filter' => [
-                        'class' => 'CLogFilter',
-                        'prefixSession' => true,
-                        'prefixUser' => true,
-                        'logVars' => ['_GET', '_POST', '_FILES', '_SESSION'],
-                    ],
+            'log' => [
+                'class' => 'CLogRouter',
+                'routes' => [
+                    [
+                        'class' => 'CDbLogRoute',
+                        'categories' => 'srbac.access.*',
+                        'connectionID' => 'db', // if omitted, a SQLite database will be auto created and used
+                        'filter' => [
+                            'class' => 'CLogFilter',
+                            'prefixSession' => true,
+                            'prefixUser' => true,
+                            'logVars' => ['_GET', '_POST', '_FILES', '_SESSION'],
+                        ],
+                    ]
                 ]
             ]
         ],
 
 ## Usage
- * To begin, point your browser to /srbac/user/login, and the admin account is created automatically. The login name, email address and randomly generated password will be displayed for your information (only once!). You are strongly suggested to changed the password immediately.
+ * To begin, point your browser to _/srbac/user/login_, and the admin account is created automatically. The login name, email address and randomly generated password will be displayed for your information (only once!). You are strongly suggested to changed the password immediately.
  * 
 
 ## Notes
