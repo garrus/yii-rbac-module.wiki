@@ -8,6 +8,9 @@ Thanks to the effort of the author.
  * Auto creation of user table and superadmin on first visit.
  * Dynamic password validation on log in.
 
+## Changelog
+https://github.com/garrus/yii-rbac-module/wiki/Changelog
+
 ## Requirements
 This module requires PHP >= 5.4 and Yii >= 1.13.
 
