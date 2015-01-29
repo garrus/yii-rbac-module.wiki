@@ -22,8 +22,10 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
     * **userIdentityClass** _optional_. You can specify the class of UserIdentity when used on login. Make sure that it extends `application.modules.srbac.components.SrbacUserIdentity`. (Normally you can override method `getPersistedStates()` to export anything into session on your need. The user object is available by method `getUser()`)
     * **notAuthorizedView** _optional_. The view to be rendered when an access attempt is denied on auth check. Defaults to `srbac.views.authitem.unauthorized`.
     * **allowRegister** _optional_. Whether user self-registration is allowed. Defaults to false.
+    * **scanExclude** _optional_. Specify a path alias to a php file, which returns a list of path aliases, which will be excluded during scanning for auto creation of auth items. This option allows you to prevent irrelevant controllers to be included. The aliases listed in the file can refer to a directory or a file. (e.g. `application.controllers.M.Operation`, `application.controllers.TestController`.) If the path aliases can not be parsed by `Yii::getPathOfAlias()`, an `E_USER_WARNING` will be triggered.
 
     Now the config file looks like this:
+        
         
         'modules' => [
             'srbac' => [
@@ -50,6 +52,7 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
                 // 'userIdentityClass' => '', // defaults to SrbacUserIdentity
                 // 'notAuthorizedView' => 'srbac.views.authitem.unauthorized',
                 // 'allowRegister' => true, // defaults to false
+                // 'scanExclude' => 'application.data.srbacScanExclude', // defaults to null
             ],
         ],
 
