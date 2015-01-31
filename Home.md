@@ -34,7 +34,7 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
         'modules' => [
             'srbac' => [
                 'adminEmail' => '', // MUST
-                'enableDynamicLoginPass' => true, // defaults to false,
+                //'enableDynamicLoginPass' => true, // defaults to true,
                 'mailer' => [
                     // if you'd like to use your own version of MultiMailer, override the "class" attribute
                     // 'class' => 'path.to.your.own.MultiMailer',
