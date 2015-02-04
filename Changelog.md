@@ -1,3 +1,6 @@
+# 2015-02-04
+Added a module option `authCookieDuration`
+
 # 2015-01-31
 Added a module option `enableDynamicLoginPass` (defaults to true)
 
