@@ -27,7 +27,7 @@ This module requires PHP >= 5.4 and Yii >= 1.13.
     * **notAuthorizedView** _optional_. The view to be rendered when an access attempt is denied on auth check. Defaults to `srbac.views.authitem.unauthorized`.
     * **allowRegister** _optional_. Whether user self-registration is allowed. Defaults to false.
     * **scanExclude** _optional_. Specify a path alias to a php file, which returns a list of path aliases, which will be excluded during scanning for auto creation of auth items. This option allows you to prevent irrelevant controllers to be included. The aliases listed in the file can refer to a directory or a file. (e.g. `application.controllers.M.Operation`, `application.controllers.TestController`.) If the path aliases can not be parsed by `Yii::getPathOfAlias()`, an `E_USER_WARNING` will be triggered.
-    * **authCookieDuration** _optional_. Seconds before yii auth cookie expires. (Auth cookie is set on login, which allows you to login without validate credential after your browser is closed and reopened.) This option defaults to 3600, and any value that is not a positive integer will be ignored (without warning) and no cookie will be set for this session. Note: This option only works when `Yii::app()->user->allowAuthLogin` is true. 
+    * **authCookieDuration** _optional_. Seconds before yii auth cookie expires. (Auth cookie is set on login, which allows you to login without validate credential after your browser is closed and reopened.) This option defaults to 3600, and any value that is not a positive integer will be ignored (without warning) and no cookie will be set for this session. Note: This option only works when `Yii::app()->user->allowAutoLogin` is true. 
 
     Now the config file looks like this:
         
